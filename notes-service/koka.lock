@@ -6,65 +6,65 @@ koka = ">=3.2,<4"
 [packages.bytes]
 kind = "path"
 path = "../../koka-packages/bytes"
-checksum = "sha256:d95a466a6992253df0838a02d749afecb4beedda278d64fe00ad942a6605f80b"
+checksum = "sha256:0b6fe960a6b9d7a67947826f0623cc739c8f374f793a47fe85fe36c6d257237e"
 dependencies = ["kktest"]
 
 [packages.fileio]
 kind = "path"
 path = "../../koka-packages/fileio"
-checksum = "sha256:d07f09508214a541fec68a1e76de85a278d39ad77324cf396b3663a51fcacbad"
+checksum = "sha256:fbc1c7e4a65d8c9e20f4e0f37b8fb248055ce2c475b4e6f06e494f01a024dfcc"
 dependencies = ["bytes", "kktest", "resource"]
 
 [packages.hashmap]
 kind = "path"
 path = "../../koka-packages/hashmap"
-checksum = "sha256:3307590bd99e20dad84bca45cc8082989c49abdf483e80595dce0f0b6844266e"
+checksum = "sha256:196381fdbd1ba4fda0419f3d5f19a965b32b9355a8b95887edfd56a9b41a2142"
 dependencies = ["kktest"]
 
 [packages.http]
 kind = "path"
 path = "../../koka-packages/http"
-checksum = "sha256:c200a370885ad4e0ba96fe0aaa9616c8212d6abdeda47493f3004bab7b56222e"
+checksum = "sha256:9efa056c4ce24662d1d37f6fbc725c2f6653cc668ec874de2a77b2254133165d"
 dependencies = ["bytes", "kktest", "logging", "runtime", "strbuilder"]
 
 [packages.json]
 kind = "path"
 path = "../../koka-packages/json"
-checksum = "sha256:96186d47068086cedad5d03824348b3416bb4123a07bab5d4cc0c9e4035caa93"
+checksum = "sha256:fe5e7c43e3e5e2be7da641adcbfeabda27c81eed13b2f74e402d7717352a9ce9"
 dependencies = ["bytes", "hashmap", "kktest", "strbuilder"]
 
 [packages.kktest]
 kind = "path"
 path = "../../koka-packages/kktest"
-checksum = "sha256:2666b82481b230a478e8a4dd0ceecd18fea4acf1e1d82cc2313121e205167c13"
+checksum = "sha256:209df199a63d426957da0c6a726ec2168b27fb3bf24fc8b97d8688f34e7e51cc"
 dependencies = []
 
 [packages.logging]
 kind = "path"
 path = "../../koka-packages/logging"
-checksum = "sha256:ef81b9ace55af85a86f286b4671e69d361742b36dc8716b360854c5814110c34"
+checksum = "sha256:dae3115de96cdfc7886b3e143d00b8c4cf27bf281c734c194b36649e96455975"
 dependencies = ["json", "kktest", "strbuilder"]
 
 [packages.resource]
 kind = "path"
 path = "../../koka-packages/resource"
-checksum = "sha256:ae6411fb372363a8ffb18e910f49ec18ab130b7a6fe324df2b7285f08c59958f"
+checksum = "sha256:afb79cb7b1a17e9b7369f343333a5b22a0a755308409e7ea237aa7b9e5145c9e"
 dependencies = ["kktest"]
 
 [packages.runtime]
 kind = "path"
 path = "../../koka-packages/runtime"
-checksum = "sha256:1487ee354087aac3a2afcc57443224cab5534a9ba46d18f927b372564c02a9da"
+checksum = "sha256:5ada0acde1c7693493cdb026886eef1ad3d75a7bc0a8e5125e4be23fc94afca3"
 dependencies = ["bytes", "kktest", "resource"]
 
 [packages.sqlite]
 kind = "path"
 path = "../../koka-packages/sqlite"
-checksum = "sha256:83c6ca865d4fc36a8481714cde03c8068e8a8d57c3ed1edfe738c602c5e20fcd"
+checksum = "sha256:0d4cf95d10aca8c0d07578a3ea537571865303ff806545f5585a1e7b75c83c44"
 dependencies = ["bytes", "kktest", "resource"]
 
 [packages.strbuilder]
 kind = "path"
 path = "../../koka-packages/strbuilder"
-checksum = "sha256:36064cb798eafda61069712fa549248200283a46f320bf55b206ec052e3f904c"
+checksum = "sha256:4d2974ea8fba4d61be34b362deacf86e68e64cf2c55d981c9a4638fc8f2ec695"
 dependencies = ["bytes", "kktest"]
