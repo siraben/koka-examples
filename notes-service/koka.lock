@@ -24,7 +24,7 @@ dependencies = ["kktest"]
 [packages.http]
 kind = "path"
 path = "../../koka-packages/http"
-checksum = "sha256:34fc29c57fbd04d2f14addbcd60ba41981e5f88adbd4d0e974ca98ca3211284d"
+checksum = "sha256:507e1355a997e9a873413c08892809a97c86d6623ffc4f9cbfe5da7b7b792972"
 dependencies = ["bytes", "kktest", "logging", "runtime", "strbuilder"]
 
 [packages.json]

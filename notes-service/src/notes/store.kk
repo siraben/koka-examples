@@ -55,9 +55,10 @@ fun to-note( r : row ) : div maybe<note>
 // Newest first, bounded.  The bound is the API's page size, not a suggestion:
 // a table with a million rows must not turn into a million-element list.
 pub fun list-notes( d : database, limit : int = 100 ) : io list<note>
+  // Rows that do not match the schema are omitted.
   d.query("SELECT id, title, body, created FROM notes ORDER BY created DESC, id DESC LIMIT ?",
           [SqlInt(limit)], limit + 1)
-   .map(to-note).keep-just
+   .filter-map(to-note)
 
 pub fun get-note( d : database, id : int ) : io maybe<note>
   match d.query-one("SELECT id, title, body, created FROM notes WHERE id = ?", [SqlInt(id)])
@@ -91,15 +92,6 @@ pub fun count-notes( d : database ) : io int
         Just(n)  -> n
         Nothing  -> throw("the note count did not come back as an integer")
     Nothing -> throw("counting notes returned no row")
-
-// Drop the `Nothing`s.  A row that does not decode is a schema bug, not a
-// client error, so it is skipped rather than turned into a 500 -- the
-// migration tests are what keep it from happening.
-//
-// Written with `filter-map` rather than a fold that appends: `acc ++ [x]`
-// copies the accumulator once per row, which is O(n^2) over a page.
-fun keep-just( xs : list<maybe<a>> ) : list<a>
-  xs.filter-map(fn(m) m)
 
 // ----------------------------------------------------------------------------
 // the store as an effect
