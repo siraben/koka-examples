@@ -165,7 +165,7 @@ fun note-id( p : params ) : div step<int>
     Just(s) ->
       match s.strict-nat
         Just(i) -> Right(i)
-        Nothing -> Left(client-error(400, "id must be a decimal integer, got " ++ s.show))
+        Nothing -> Left(client-error(400, "id must be a decimal integer"))
 
 // Run a store operation.  A cancellation is the server stopping and propagates;
 // anything else is ours, so it is logged and answered with a 500 that says

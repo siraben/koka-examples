@@ -31,8 +31,10 @@ Integration and stress tests start a real server process:
 The suite contains 46 assertions covering readiness, the item lifecycle,
 malformed and oversized input, routing, 40 concurrent creates, connection
 churn, 100 short requests, keep-alive, slow and disconnected clients, logging,
-graceful shutdown, and persistence across a restart. It runs in normal and
-sanitizer modes.
+graceful shutdown, and persistence across a restart. Sanitizer runs require
+GCC or Clang selected by name. The Nix user shell supplies a compiler wrapper
+that selects the toolchain; outside the shell, set `KOKA` to a wrapper that
+passes `--cc=gcc` or `--cc=clang` if needed.
 
 Several assertions verify their prerequisites and result counts. `curl` uses
 `000` for connection refusal, DNS failure, and its own timeout, so the suite

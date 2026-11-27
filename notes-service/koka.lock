@@ -18,19 +18,19 @@ dependencies = ["bytes", "kktest", "resource"]
 [packages.hashmap]
 kind = "path"
 path = "../../koka-packages/hashmap"
-checksum = "sha256:b3e9ae66f99ce7dd5a45d20309a5b02e8493aa0e5877657d1008d493f9a83d55"
+checksum = "sha256:99690f896aa9db6b47fb6352fe6384b16ae3d30b3a804c15faf1f355850ac99a"
 dependencies = ["kktest"]
 
 [packages.http]
 kind = "path"
 path = "../../koka-packages/http"
-checksum = "sha256:507e1355a997e9a873413c08892809a97c86d6623ffc4f9cbfe5da7b7b792972"
+checksum = "sha256:bc3f944b050640ca9b3e81f23521549024b3c8d199b23e4f0690d5067db0ff66"
 dependencies = ["bytes", "kktest", "logging", "runtime", "strbuilder"]
 
 [packages.json]
 kind = "path"
 path = "../../koka-packages/json"
-checksum = "sha256:362c6a234da92cdbc44a1b328209215f1f7e6f4eaa6dae94aa4afb8c72a2d9b8"
+checksum = "sha256:d0a37f0ba745c339f6e21bcb82be1a0ccadc4ac47eede990d508d6f34689e437"
 dependencies = ["bytes", "hashmap", "kktest", "strbuilder"]
 
 [packages.kktest]
@@ -42,7 +42,7 @@ dependencies = []
 [packages.logging]
 kind = "path"
 path = "../../koka-packages/logging"
-checksum = "sha256:e4f4951d302795b90e59cb3b550c2b197276e682ed080c759994bcc1145016cb"
+checksum = "sha256:242c559f2ff7d1cbb4091ce209f80ba6ce64c145083efb667f48e69a38fcf14d"
 dependencies = ["json", "kktest", "strbuilder"]
 
 [packages.resource]
