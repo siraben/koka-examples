@@ -3,25 +3,23 @@
 A small notes API in Koka: HTTP/1.1 over TCP, JSON in and out, SQLite for
 storage, structured logs, and cancellation-aware cleanup throughout.
 
-This reference service exercises the libraries under `koka-packages/` as one
-Milestone-4 application.
+The service demonstrates how to combine the libraries in
+[`koka-packages`](https://github.com/siraben/koka-packages).
 
 ## Setup
 
-You need the compiler from the sibling `koka` checkout (it provides the project
-commands and the `[native]` support this project relies on), plus `libuv` and
-`sqlite3`. The workspace's `kk` wrapper supplies all of that:
+Check out [`koka-packages`](https://github.com/siraben/koka-packages) and the
+[Koka compiler fork](https://github.com/siraben/koka) alongside `koka-examples`.
+The fork supplies the project commands and `[native]` dependency support.
+From `notes-service/`:
 
 ```sh
-../../kk fetch --locked     # resolve dependencies from koka.lock
-../../kk test               # unit tests
-../../kk build --release    # optimized build
-../../kk run                # start the server
+nix develop ../../koka#user
+koka fetch --locked            # verify dependencies against koka.lock
+koka test --locked             # unit tests
+koka build --locked --release  # optimized build
+koka run --locked              # start the server
 ```
-
-`kk` runs the compiler inside `nix develop ../../koka`, which is what puts
-`pkg-config`, `libuv`, and `sqlite3` on the path. With those installed
-system-wide, plain `koka` works too.
 
 Integration and stress tests start a real server process:
 

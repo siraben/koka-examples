@@ -1,10 +1,10 @@
 # koka-examples
 
-Reference applications for the Milestone-4 engineering program.
+Example applications written in Koka.
 
 | Project | What it is |
 | --- | --- |
-| `notes-service` | HTTP/JSON API over SQLite and the program's vertical slice |
+| [`notes-service`](notes-service/) | HTTP/1.1 JSON API for storing notes in SQLite |
 
 Each project has its own `koka.toml` and depends on the packages in the sibling
 `koka-packages` checkout by path. See the project's README for how to build,

@@ -10,7 +10,7 @@
 set -uo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-KOKA="${KOKA:-$here/../../kk}"
+KOKA="${KOKA:-koka}"
 
 ASAN=""
 [ "${1:-}" = "--asan" ] && ASAN="--fasan"
@@ -36,7 +36,7 @@ LOG="$work/server.log"
 start_server() {
   local run_ms="${1:-60000}" db="${2:-$DB}"
   NOTES_DB="$db" NOTES_PORT="$PORT" NOTES_RUN_MS="$run_ms" NOTES_LOG=info \
-    "$KOKA" run -v0 $ASAN >"$LOG" 2>&1 &
+    "$KOKA" run --locked -v0 $ASAN >"$LOG" 2>&1 &
   SERVER_PID=$!
   # wait for readiness rather than sleeping a guessed amount
   for _ in $(seq 1 600); do
@@ -60,7 +60,7 @@ code()  { curl -s -m 5 -o /dev/null -w '%{http_code}' "$@"; }
 body()  { curl -s -m 5 "$@"; }
 
 echo "building..."
-if ! "$KOKA" build -v0 $ASAN >"$work/build.log" 2>&1; then
+if ! "$KOKA" build --locked -v0 $ASAN >"$work/build.log" 2>&1; then
   tail -30 "$work/build.log" >&2
   echo "build failed" >&2
   exit 1

@@ -26,7 +26,7 @@ fun served( seed : list<note>, route : () -> <notes,async,logger|io> response ) 
         (r.status, r.body.to-string-lossy)
 
 fun post( json-text : string, ct : string = "application/json" ) : request
-  Request("POST", "/items", "", "HTTP/1.1", [("content-type", ct)], bytes(json-text))
+  Request("POST", "/items", "", "HTTP/1.1", [("content-type", ct)], from-string(json-text))
 
 fun id-param( s : string ) : params
   [("id", s)]
